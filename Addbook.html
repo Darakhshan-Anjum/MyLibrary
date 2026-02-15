@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Library - Books</title>
+    <style>
+          body { 
+    font-family: Arial, sans-serif; 
+    margin: 0;
+ }
+       
+ nav { 
+    background-color:rgb(96, 96, 99) ; 
+    padding: 20px;
+    display: flex;
+    justify-content:space-between;
+    font-size: large;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+ nav a {
+     margin: 20px;
+     text-decoration:none;
+     color: aliceblue;
+    
+}
+.Logo img{
+
+    height: 50px;
+    width: 50px;
+    margin-top: 0;
+}
+        .book { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            margin: 10px 0; }
+        
+        input, button { 
+        display: flex;
+        flex-direction: row;
+        margin: 20px auto;
+         padding: 8px; 
+         width: 100%;
+         align-items: center;
+          }
+
+        .main-container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 50px;
+            color: black;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            width: 320px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            padding: 8px 15px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        ul {
+            margin-top: 20px;
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 320px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            border-radius: 5px; 
+            display:inline-flexbox;
+
+            
+        }
+        img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-top: 10px;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="Logo">
+            <img src="logo.jpg"alt="">
+        </div>
+        <div class="mid">
+        <a href="\My Library\index.html">Home</a>
+        <a href="\My Library\Book.html">Books</a>
+        <a href="\My Library\Addbook.html">Add Book</a>
+        <a href="\My Library\Profile.html">Profile</a>
+        </div>
+        <div class="button">
+            <a href="\My Library\index.html" class="login-btn" >LogOut</a>
+        </div>
+        </nav>
+    <div class="main-container">
+    <h2>Add Book With Image</h2>
+    </div>
+
+<div class="form-box">
+    <input type="text" id="title" placeholder="Enter Book Name">
+    <input type="text" id="author" placeholder="Enter Author Name">
+    <input type="file" id="itemImage" accept="image/*">
+    <button onclick="addBook()">Add Book</button>
+</div>
+
+<ul id="BookList"></ul>
+
+<script>
+function addBook() {
+    let name = document.getElementById("title").value;
+    let author = document.getElementById("author").value;
+    let imageInput = document.getElementById("itemImage");
+
+    if(name === "" || author === "" || imageInput.files.length === 0) {
+        alert("Please fill all fields and select image");
+        return;
+    }
+
+    let file = imageInput.files[0];
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let li = document.createElement("li");
+        li.innerHTML = `
+        <img src="${e.target.result}"><br>
+            <strong>${name}</strong><br>
+            author: ${author}<br>
+            
+        `;
+
+        document.getElementById("BookList").appendChild(li);
+    };
+
+    reader.readAsDataURL(file);
+
+
+    document.getElementById("title").value = "";
+    document.getElementById("author").value = "";
+    imageInput.value = "";
+}
+</script>
+
+    </body>
+    </html>

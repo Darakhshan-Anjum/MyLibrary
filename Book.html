@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Library - Add Book</title>
+<style>
+         body { font-family: Arial, sans-serif;
+             margin: 0;
+            
+            }
+        nav {
+             background-color:rgb(96, 96, 99) ; 
+             padding: 20px;
+             display: flex;
+             justify-content:space-between;
+             font-size: large;
+             align-items: center;
+             text-decoration: none;
+             font-weight: bold;
+             box-sizing: border-box;
+             
+            }
+        nav a {
+             margin:20px; 
+            text-decoration:none;
+            color: aliceblue
+        }
+      @import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap');
+       .Logo img{
+        height: 50px;
+      }
+      
+:root{
+    --first-color: #E3F8FF;
+    --second-color: #DCFAFB;
+    --third-color: #FFE8DF;
+    --accent-color: #FF5151;
+    --dark-color: #161616;
+}
+:root{
+    --body-font: 'Open Sans';
+    --h1-font-size: 1.5rem;
+    --h3-font-size: 1rem;
+    --normal-font-size: 0.938rem;
+    --smaller-font-size: 0.75rem;
+}
+@media screen and (min-width: 768px){
+    :root{
+        --h1-font-size: 2rem;
+        --normal-font-size: 1rem;
+        --smaller-font-size: 0.813rem;
+    }
+}
+
+*,::after,::before{
+    box-sizing: border-box;
+}
+.content-section{
+    margin: 2rem 0 0 0;
+    background-color: #fff;
+    color: var(--dark-color);
+    font-family: var(--body-font);
+    text-align: center;
+}
+a{
+    text-decoration: none;
+}
+.main {
+    padding: 2rem 0;
+}
+.bd-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 1200px;
+    margin-left: 2.5rem;
+    margin-right: 2.5rem;
+    align-items:center;
+    gap: 2rem;
+}
+
+.title-shop{
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 2rem;
+    text-align:left;
+    display: block;
+    position: relative;
+    color: var(--dark-color);
+}
+.title-shop::after{
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 72px;
+    height: 2px;
+    background-color: var(--dark-color);
+    margin-left: .25rem;
+}
+
+.card{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.card, a{
+    color: white;
+}
+article:nth-child(1){
+    background-color: var(--first-color);
+}
+article:nth-child(2){
+    background-color: var(--second-color);
+}
+article:nth-child(3){
+    background-color: var(--third-color);
+}
+article:nth-child(4){
+    background-color: var(--second-color);
+}
+.card__img{
+    width: 180px;
+    height: auto;
+    padding: 3rem 0;
+    transition: .5s;
+}
+.card__name{
+    position: absolute;
+    left: -25%;
+    top: 0;
+    width: 3.5rem;
+    height: 100%;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    background-color: var(--dark-color);
+    color: #fff;
+    font-weight: bold;
+    transition: .5s;
+}
+.card__icon{
+    font-size: 1.5rem;
+    color: var(--dark-color);
+}
+.card__icon:hover{
+    color: var(--accent-color);
+}
+.card__precis{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transition: .5s;
+}
+.card__preci{
+    display: block;
+    text-align: center;
+}
+.card__preci--before{
+    font-size: var(--smaller-font-size);
+    color: var(--accent-color);
+    margin-bottom: .25rem;
+}
+.card__preci--now{
+    font-size: var(--h3-font-size);
+    font-weight: bold;
+}
+/*Move left*/
+.card:hover{
+    box-shadow: 0 .5rem 1rem #D1D9E6;
+}
+.card:hover .card__name{
+    left: 0;
+}
+.card:hover .card__img{
+    transform: rotate(30deg);
+    margin-left: 3.5rem;
+}
+.card:hover .card__precis{
+    margin-left: 3.5rem;
+    padding: 0 1.5rem;
+}
+
+footer{
+  text-align: center;
+}
+
+@media screen and (min-width: 1200px){
+    
+    .title-shop{
+        margin: 0 5rem;
+    }
+    .bd-grid{
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+</style>
+</head>
+<body>
+     <nav>
+        <div class="Logo">
+            <img src="logo.jpg"alt="">
+        </div>
+        <div class="mid">
+        <a href="\My Library\index.html">Home</a>
+        <a href="\My Library\Book.html">Books</a>
+        <a href="\My Library\Addbook.html">Add Book</a>
+        <a href="\My Library\Profile.html">Profile</a>
+        </div>
+        <div class="button">
+            <a href="\My Library\index.html" class="login-btn" >LogOut</a>
+            </div>
+     </nav>
+    
+    <main class="content-section">
+        <h1 class="title-shop">Books</h1>
+        <main class="main bd-grid">
+            <article class="card">
+                <div class="card__img">
+                    <img src="C++.jpg" alt="">
+                </div>
+                <div class="card__name">
+                    <p><a href="\My Library\Addbook.html">Programming with C++</a></p>
+                </div>
+                <div class="card__precis">
+                    <a href="" class="card__icon" ><ion-icon name="heart-outline"></ion-icon></a>
+                    
+                    <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__img">
+                     <img src="CA.jpg" alt="">
+                </div>
+                <div class="card__name">
+                    <p><a href="\My Library\Addbook.html">Computer Architecture</a></p>
+                </div>
+                <div class="card__precis">
+                    <a href="" class="card__icon" ><ion-icon name="heart-outline"></ion-icon></a>
+                    <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__img">
+                    <img src="C.jpg" alt="">
+                </div>
+                <div class="card__name">
+                   <p><a href="\My Library\Addbook.html">Programming with C</a></p>
+                </div>
+                <div class="card__precis">
+                    <a href="" class="card__icon" ><ion-icon name="heart-outline"></ion-icon></a>
+                    
+                    <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__img">
+                    <img src="Python.jpg" alt="">
+                </div>
+                <div class="card__name">
+                    <p><a href="\My Library\Addbook.html">Programming with Python</a></p>
+                </div>
+                <div class="card__precis">
+                    <a href="" class="card__icon" ><ion-icon name="heart-outline"></ion-icon></a>
+                    <a href="" class="card__icon"><ion-icon name="cart-outline"></ion-icon></a>
+                </div>
+            </article>
+        </main>
+          <footer>
+            <a href="https://github.com/bedimcode">CR : Bedimcode </a> 
+          </footer>
+        <!-- ICONS -->
+        <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
+    </main>
+
+</body>
+</html>

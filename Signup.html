@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Library - Signup</title>
+    <style>
+           body { 
+    font-family: Arial, sans-serif; 
+    margin: 0;
+ }
+       
+ nav { 
+    background-color:rgb(96, 96, 99) ; 
+    padding: 20px;
+    display: flex;
+    justify-content:space-between;
+    font-size: large;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+ nav a {
+     margin: 20px;
+     text-decoration:none;
+     color: aliceblue;
+    
+}
+img{
+     height: 50px;
+}
+    .form-container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow:2;
+    }
+h1{
+    margin-left:50px;
+    margin-top: 40px;
+}    
+    form {
+        max-width: 500px;
+        padding: 40px;
+        border: 2px solid; 
+        border-radius: 10px;
+        width: 50%; 
+    }
+        
+    input, button {
+             display: block;
+             margin: 10px 0;
+             padding: 8px; 
+             width: 100%; 
+            }
+    </style>
+</head>
+<body>
+     <nav>
+        <div class="Logo">
+            <img src="logo.jpg"alt="">
+        </div>
+        <div class="mid">
+        <a href="\My Library\index.html">Home</a>
+        <a href="\My Library\Book.html">Books</a>
+        <a href="\My Library\Addbook.html">Add Book</a>
+        <a href="\My Library\Profile.html">Profile</a>
+        </div>
+        <div class="button">
+            <a href="\My Library\index.html" class="login-btn" >LogOut</a>
+            </div>
+            
+     </nav>
+    <div class="form-container">
+    <h1>Signup</h1>
+    <form id="signup-form">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button ><a href="Login.html" class="signup-btn">SignUp</a></button>
+    </form>
+    </div>
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const user = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+            fetch('/api/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(user)
+            }).then(() => window.location.href = '/login');
+        });
+    </script>
+</body>
+</html>
